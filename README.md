@@ -1,6 +1,7 @@
 # TestForBlocks Legacy
 
 为 **Minecraft Java Edition 1.21.1 + NeoForge 21.1.x** 恢复 1.13 中被移除的 `/testforblocks` 命令。
+
 此设计之初是帮助曾经Left2mine的地图创作者在1.21.1Neoforge无法使用testforblocks解决的方案
 
 这个模组只恢复命令本身，不添加物品、方块或其他内容；适合直接放进旧地图、命令方块系统和数据包环境，用来替代原来的
