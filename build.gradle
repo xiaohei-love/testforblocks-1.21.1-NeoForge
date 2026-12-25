@@ -1,0 +1,90 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.151'
+}
+
+version = '1.0.0+mc1.21.1'
+group = 'net.legacycommands'
+
+base {
+    archivesName = 'testforblocks-legacy'
+}
+
+// Minecraft 1.21.1 requires Java 21.
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+// The default NeoForged Maven host is unreachable on some networks.
+// These mirrors are also what the local build cache was populated from.
+repositories {
+    clear()
+    // ForgeCDN is first because some BMCLAPI redirects end at a host whose
+    // certificate chain is not trusted by the JVM used for this build.
+    maven {
+        name = 'NeoForged Releases (ForgeCDN mirror)'
+        url = uri('https://neoforged.forgecdn.net/releases')
+    }
+    maven {
+        name = 'NeoForged Releases (BMCLAPI mirror)'
+        url = uri('https://bmclapi2.bangbang93.com/maven')
+    }
+    maven {
+        name = 'NeoForged Mojang Meta (ForgeCDN mirror)'
+        url = uri('https://neoforged.forgecdn.net/mojang-meta')
+        content {
+            includeModule('net.neoforged', 'minecraft-dependencies')
+        }
+    }
+    maven {
+        name = 'Mojang Minecraft Libraries'
+        url = uri('https://libraries.minecraft.net/')
+    }
+    maven {
+        name = 'Aliyun Maven Central mirror'
+        url = uri('https://maven.aliyun.com/repository/public')
+    }
+    mavenCentral()
+}
+
+neoForge {
+    enable {
+        version = project.neo_version
+        // Binary-patch pipeline: no Minecraft decompile/recompile, much faster.
+        disableRecompilation = (project.findProperty('disableRecompilation') ?: 'true').toString().toBoolean()
+    }
+
+    runs {
+        client {
+            client()
+            gameDirectory = project.file('run/client')
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = project.file('run/server')
+        }
+    }
+
+    mods {
+        testforblockslegacy {
+            sourceSet(sourceSets.main)
+        }
+    }
+}
+
+configurations {
+    // NFRT's binary-patch pipeline looks for this tool, but ModDevGradle does not add it
+    // to the artifact manifest. Resolve it explicitly so builds do not contact the default host.
+    nfrtExtras
+}
+
+dependencies {
+    nfrtExtras 'net.neoforged.installertools:binarypatcher:2.1.2:fatjar'
+}
+
+tasks.named('createMinecraftArtifacts').configure {
+    addArtifactsToManifest(configurations.nfrtExtras)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}

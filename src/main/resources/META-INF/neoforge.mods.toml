@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="testforblocks_legacy"
+version="1.0.0"
+displayName="TestForBlocks Legacy"
+authors="Legacy Commands"
+description='''
+Restores the removed Java Edition /testforblocks command with its 1.12.2 comparison rules.
+'''
+
+[[dependencies.testforblocks_legacy]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.testforblocks_legacy]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

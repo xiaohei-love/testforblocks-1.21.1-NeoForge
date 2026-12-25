@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        maven {
+            name = 'NeoForged Releases (ForgeCDN mirror)'
+            url = uri('https://neoforged.forgecdn.net/releases')
+        }
+        maven {
+            name = 'NeoForged Releases (BMCLAPI mirror)'
+            url = uri('https://bmclapi2.bangbang93.com/maven')
+        }
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'testforblocks-legacy'

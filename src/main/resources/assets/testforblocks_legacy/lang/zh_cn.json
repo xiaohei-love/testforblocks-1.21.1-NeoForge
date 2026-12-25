@@ -1,0 +1,7 @@
+{
+  "commands.compare.usage": "/testforblocks <x1> <y1> <z1> <x2> <y2> <z2> <x> <y> <z> [mode]",
+  "commands.compare.outOfWorld": "无法访问世界外的方块",
+  "commands.compare.failed": "源区域与目标区域不一致",
+  "commands.compare.success": "已比较 %s 个方块",
+  "commands.compare.tooManyBlocks": "指定区域内的方块过多（%s > %s）"
+}
